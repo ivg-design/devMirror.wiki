@@ -271,7 +271,7 @@ Timeout: 60
 
 #### Wizard panel won't close
 - **Cause**: VS Code WebviewView limitation
-- **Solution**: Panel should auto-hide in v0.4.50+. If not, right-click and uncheck "Setup Wizard"
+- **Solution**: Panel should auto-hide in v0.4.52+. If not, right-click and uncheck "Setup Wizard"
 
 #### DevMirror not capturing logs
 - **Check**:
@@ -340,4 +340,4 @@ If the wizard doesn't cover your needs, manually create `devmirror.config.json`:
 
 ---
 
-*Last updated for DevMirror v0.4.50*
+*Last updated for DevMirror v0.4.52*

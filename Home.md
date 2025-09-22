@@ -29,7 +29,7 @@ Welcome to the DevMirror wiki! DevMirror captures 100% of browser console output
 
 ## Latest Version
 
-**v0.4.50** - Released September 22, 2025
+**v0.4.52** - Released September 22, 2025
 - Fixed wizard panel visibility control
 - Improved interactive CLI support
 - Better error handling

@@ -6,11 +6,11 @@
 
 #### "Cannot read properties of undefined (includes)"
 - **Cause**: Script command is undefined
-- **Solution**: Fixed in v0.4.50+. Update to latest version
+- **Solution**: Fixed in v0.4.52+. Update to latest version
 
 #### Wizard panel won't close
 - **Cause**: VS Code WebviewView limitation
-- **Solution**: v0.4.50+ auto-hides panel. If stuck: Right-click panel → Uncheck "Setup Wizard"
+- **Solution**: v0.4.52+ auto-hides panel. If stuck: Right-click panel → Uncheck "Setup Wizard"
 
 #### Wizard doesn't appear when clicking gear icon
 - **Cause**: Panel was manually closed/disposed

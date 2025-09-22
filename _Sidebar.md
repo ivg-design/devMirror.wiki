@@ -26,4 +26,4 @@
 * [Changelog](https://github.com/ivg-design/devMirror/blob/main/CHANGELOG.md)
 
 ---
-*v0.4.50*
+*v0.4.52*

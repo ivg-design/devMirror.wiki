@@ -16,7 +16,7 @@
 
 Or via command line:
 ```bash
-code --install-extension devmirror-0.4.50.vsix
+code --install-extension devmirror-0.4.52.vsix
 ```
 
 ## First Time Setup

@@ -14,7 +14,7 @@ The configuration file supports these options:
   "mode": "string",           // "cdp" or "cef" (default: "cdp")
   "cefPort": "number",        // CEF debug port (required for CEF mode)
   "autoDetectPort": "boolean", // Auto-detect dev server port
-  "autoOpenBrowser": "boolean", // Open browser in CEF mode (v0.4.51+)
+  "autoOpenBrowser": "boolean", // Open browser in CEF mode (v0.4.52+)
   "throttle": {
     "maxPerSecond": "number",  // Max messages per second (default: 100)
     "suppressAfter": "number"  // Suppress after N repeats (default: 100)
