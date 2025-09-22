@@ -16,11 +16,11 @@ Instead of using the wizard or plus button, you can manually create scripts:
 }
 ```
 
-### With Custom Options
+### With Custom Configuration
 ```json
 {
   "scripts": {
-    "dev:mirror": "npx devmirror-cli --port 3000 --mode cdp --output ./logs && npm run dev"
+    "dev:mirror": "npx devmirror-cli --config=custom.config.json && npm run dev"
   }
 }
 ```
@@ -64,19 +64,21 @@ Instead of using the wizard or plus button, you can manually create scripts:
   "scripts": {
     "dev:mirror": "npm run dev:mirror:os",
     "dev:mirror:os": "run-script-os",
-    "dev:mirror:win32": "set DEVMIRROR_MODE=cdp && npx devmirror-cli & npm run dev",
-    "dev:mirror:darwin:linux": "DEVMIRROR_MODE=cdp npx devmirror-cli & npm run dev"
+    "dev:mirror:win32": "npx devmirror-cli & npm run dev",
+    "dev:mirror:darwin:linux": "npx devmirror-cli & npm run dev"
   }
 }
 ```
 
 ## Environment Variables in Scripts
 
-### Setting Variables
+**Note:** Environment variables only work with `devmirror-companion`. The main CLI uses config files.
+
+### For Companion Script
 ```json
 {
   "scripts": {
-    "dev:mirror": "DEVMIRROR_PORT=3000 DEVMIRROR_MODE=cdp npx devmirror-cli"
+    "dev:mirror": "DEVMIRROR_OUTPUT=./logs npx devmirror-companion"
   }
 }
 ```
@@ -85,7 +87,7 @@ Instead of using the wizard or plus button, you can manually create scripts:
 ```json
 {
   "scripts": {
-    "dev:mirror": "cross-env DEVMIRROR_PORT=3000 npx devmirror-cli"
+    "dev:mirror": "cross-env DEVMIRROR_CEF_PORT=8555 npx devmirror-companion"
   }
 }
 ```
@@ -94,7 +96,7 @@ Instead of using the wizard or plus button, you can manually create scripts:
 ```json
 {
   "scripts": {
-    "dev:mirror": "dotenv -e .env.development npx devmirror-cli"
+    "dev:mirror": "dotenv -e .env.development npx devmirror-companion"
   }
 }
 ```
@@ -117,7 +119,7 @@ Instead of using the wizard or plus button, you can manually create scripts:
 ```json
 {
   "scripts": {
-    "dev:mirror": "npm run build:watch & npx devmirror-cli --wait",
+    "dev:mirror": "npm run build:watch & npx devmirror-cli",
     "build:watch": "webpack --watch"
   }
 }
@@ -127,7 +129,7 @@ Instead of using the wizard or plus button, you can manually create scripts:
 ```json
 {
   "scripts": {
-    "test:mirror": "npx devmirror-cli --mode node & jest --coverage"
+    "test:mirror": "npx devmirror-cli & jest --coverage"
   }
 }
 ```
@@ -229,19 +231,27 @@ npm run dev
 
 **scripts/mirror-config.js:**
 ```javascript
+const fs = require('fs');
+const path = require('path');
+
 module.exports = function() {
   const branch = require('child_process')
     .execSync('git branch --show-current')
     .toString().trim();
 
-  const config = {
-    main: { port: 3000 },
-    develop: { port: 3001 },
-    feature: { port: 3002 }
+  const configs = {
+    main: { url: 'http://localhost:3000' },
+    develop: { url: 'http://localhost:3001' },
+    feature: { url: 'http://localhost:3002' }
   };
 
-  const branchConfig = config[branch] || config.develop;
-  process.env.DEVMIRROR_PORT = branchConfig.port;
+  const branchConfig = configs[branch] || configs.develop;
+
+  // Write dynamic config file
+  fs.writeFileSync(
+    path.join(__dirname, '..', 'devmirror.config.json'),
+    JSON.stringify({ ...branchConfig, outputDir: './devmirror-logs', mode: 'cdp' }, null, 2)
+  );
 };
 ```
 
@@ -322,14 +332,15 @@ module.exports = function() {
 
 ## Debugging Scripts
 
-### Verbose Mode
+### VS Code Output Debug
 ```json
 {
   "scripts": {
-    "dev:mirror:debug": "DEBUG=* npx devmirror-cli --verbose"
+    "dev:mirror:debug": "npx devmirror-cli"
   }
 }
 ```
+**Note:** Check VS Code Output panel (DevMirror channel) for debugging information.
 
 ### With Node Inspector
 ```json
@@ -355,7 +366,8 @@ module.exports = function() {
 | Pattern | Script | Use Case |
 |---------|--------|----------|
 | Simple | `concurrently "npx devmirror-cli" "npm run dev"` | Most projects |
-| Wait | `npm run dev & npx devmirror-cli --wait` | Interactive CLIs |
 | Sequential | `npm run build && npx devmirror-cli` | Build first |
 | Conditional | `[ -z "$CI" ] && npm run dev:mirror` | Skip in CI |
 | Fallback | `npm run dev:mirror \\|\\| npm run dev` | Optional DevMirror |
+
+**Important:** The companion script (`devmirror-companion`) exists but is not exposed as a CLI command. The background script referenced by the wizard (`scripts/devmirror-background.js`) is not automatically created. These are known issues.

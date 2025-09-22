@@ -4,11 +4,7 @@ Get DevMirror up and running in under 2 minutes.
 
 ## Step 1: Install Extension
 
-```bash
-code --install-extension devmirror-latest.vsix
-```
-
-Or search "DevMirror" in VS Code Extensions.
+Search "DevMirror" in VS Code Extensions, or install from the VS Code Marketplace.
 
 ## Step 2: Open Your Project
 

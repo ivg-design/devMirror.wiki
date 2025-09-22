@@ -5,14 +5,14 @@ Welcome to the DevMirror wiki! DevMirror captures 100% of browser console output
 ## Quick Links
 
 - [Setup Wizard Guide](Setup-Wizard-Guide) - Complete guide to the configuration wizard
-- [Installation](Installation) - How to install DevMirror
-- [Common Setups](Common-Setups) - Pre-configured templates for popular frameworks
+- [Quick Start](Quick-Start) - Get up and running in under 2 minutes
+- [Integration Guide](Integration-Guide) - How to integrate with your workflow
 - [Troubleshooting](Troubleshooting) - Solutions to common issues
-- [API Reference](API-Reference) - Configuration options and commands
+- [Technical Architecture](Technical-Architecture) - How DevMirror works under the hood
 
 ## Getting Started
 
-1. Install the extension from VS Code marketplace or VSIX file
+1. Install the extension from VS Code marketplace
 2. Open a project with `package.json`
 3. Look for "DevMirror Scripts" in the Explorer sidebar
 4. Click the gear icon next to any script to open the Setup Wizard
@@ -22,7 +22,7 @@ Welcome to the DevMirror wiki! DevMirror captures 100% of browser console output
 
 - **100% Console Capture** - Never miss a log, even during page refreshes
 - **Setup Wizard** - Visual configuration with smart defaults
-- **Multi-Mode Support** - Works with CEF, CDP, Node.js
+- **Multi-Mode Support** - Works with CEF and CDP
 - **Auto-Reconnect** - Handles dev server restarts
 - **Monorepo Ready** - Detects all package.json files
 - **Interactive CLI Compatible** - Works with menu-driven tools

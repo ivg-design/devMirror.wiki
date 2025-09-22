@@ -38,7 +38,7 @@ Defines what type of application DevMirror will connect to.
 | **Auto-detect** | DevMirror figures out the target automatically | Auto | Not sure about your setup |
 | **CEF/Chrome Extension** | Chrome Embedded Framework or Extensions | 8555 | Adobe CEP panels, Chrome extensions |
 | **Standard Browser (CDP)** | Chrome DevTools Protocol | 9222 | React, Vue, Angular apps |
-| **Node.js Application** | Node.js debugging protocol | 9229 | Backend servers, Node scripts |
+| **Node.js Application** | Currently not implemented - use CDP for Node apps | N/A | Not supported |
 
 ### Watch Port
 The port number DevMirror monitors (only visible when Target Mode is CEF or CDP).
@@ -140,14 +140,14 @@ Timeout: 30
 
 **Generated script**: `concurrently "npx devmirror-cli" "npm run dev"`
 
-### 4. Node.js Express Server
-Backend API with nodemon watching.
+### 4. Build Process Monitoring
+For build processes that output to console.
 
 ```
 Execution Mode: Run immediately
 Start Trigger: When process starts
-Target Mode: Node.js Application
-Watch Port: 9229
+Target Mode: Standard Browser (CDP)
+Watch Port: 9222
 Integration Strategy: Replace existing logger
 ☐ Wait for user interaction
 ✓ Monitor for restart
@@ -155,7 +155,7 @@ Integration Strategy: Replace existing logger
 Timeout: 45
 ```
 
-**Generated script**: `concurrently "npx devmirror-cli --node" "npm run dev"`
+**Generated script**: `concurrently "npx devmirror-cli" "npm run build:watch"`
 
 ### 5. Electron Application
 Desktop app with both main and renderer processes.
@@ -206,7 +206,7 @@ Integration Strategy: User choice at runtime
 Timeout: 90
 ```
 
-**Generated script**: `npm run build && npx devmirror-cli --wait`
+**Generated script**: `concurrently "npx devmirror-cli" "ng serve"`
 
 ### 8. Webpack Dev Server
 Custom Webpack configuration.
@@ -240,7 +240,7 @@ Integration Strategy: Replace existing logger
 Timeout: 120
 ```
 
-**Generated script**: `npx devmirror-cli --companion & npm test`
+**Generated script**: `concurrently "npx devmirror-cli" "npm test"`
 
 ### 10. Storybook Development
 Component development with Storybook.
@@ -305,17 +305,16 @@ If the wizard doesn't cover your needs, manually create `devmirror.config.json`:
 
 ```json
 {
-  "mode": "cdp|cef|node|auto",
+  "mode": "cdp|cef",
+  "url": "http://localhost:3000",
   "outputDir": "./devmirror-logs",
-  "port": 9222,
-  "host": "localhost",
-  "waitMode": true,
-  "companion": true,
-  "preserveLogger": true,
+  "cefPort": 8555,
   "autoDetectPort": true,
-  "reconnect": true,
-  "capturePreLaunch": true,
-  "timeout": 60000
+  "autoOpenBrowser": false,
+  "throttle": {
+    "maxPerSecond": 100,
+    "suppressAfter": 100
+  }
 }
 ```
 
@@ -333,7 +332,7 @@ If the wizard doesn't cover your needs, manually create `devmirror.config.json`:
 |------------|--------------------------|
 | Adobe CEP Panel | Wait mode + CEF + Port 8555 + Companion |
 | React/Vue/Angular | Immediate + CDP + Dev server port + Replace |
-| Node.js Backend | Immediate + Node + Port 9229 + Replace |
+| Chrome Extension | Smart + CDP + Port 9222 + Replace |
 | Electron App | Smart + CDP + Port 9222 + Replace |
 | Interactive CLI | Wait + User interaction + Companion |
 | Test Suite | Smart + CDP + Auto port + Replace |

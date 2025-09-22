@@ -19,40 +19,29 @@ Best for new projects without existing logging.
 For projects with existing loggers (like CEF logger).
 
 ```json
-"dev:mirror": "npm run dev & npx devmirror-cli --companion"
+"dev:mirror": "npm run dev & npx devmirror-companion"
 ```
 
-**devmirror.config.json:**
-```json
-{
-  "companion": true,
-  "preserveLogger": true
-}
-```
+**Note:** Use `devmirror-companion` script for non-invasive operation alongside existing tools.
 
 - Preserves existing logger functionality
 - DevMirror captures additional output
 - No conflicts with current setup
 
-### 3. Wait Mode
-For interactive CLIs and delayed starts.
-
-```json
-"dev:mirror": "npm run dev & npx devmirror-cli --wait"
-```
+### 3. Port Auto-Detection
+For applications with varying ports.
 
 **devmirror.config.json:**
 ```json
 {
-  "waitMode": true,
-  "waitForPort": true,
-  "port": 8555
+  "autoDetectPort": true,
+  "url": "http://localhost:3000"
 }
 ```
 
-- Waits for specific conditions before starting
-- Perfect for menu-driven tools
-- Doesn't interfere with user interaction
+- Automatically detects running dev server ports
+- Waits for target application to be ready
+- Configurable via DevMirror configuration
 
 ### 4. Background Mode
 For complex interactive environments.
@@ -100,7 +89,7 @@ start().catch(console.error);
 ```json
 {
   "scripts": {
-    "start:mirror": "concurrently \"npx devmirror-cli --port 3000\" \"react-scripts start\""
+    "start:mirror": "concurrently \"npx devmirror-cli\" \"react-scripts start\""
   }
 }
 ```
@@ -109,7 +98,7 @@ start().catch(console.error);
 ```json
 {
   "scripts": {
-    "dev:mirror": "concurrently \"npx devmirror-cli --port 5173\" \"vite\""
+    "dev:mirror": "concurrently \"npx devmirror-cli\" \"vite\""
   }
 }
 ```
@@ -118,7 +107,7 @@ start().catch(console.error);
 ```json
 {
   "scripts": {
-    "start:mirror": "concurrently \"npx devmirror-cli --port 4200\" \"ng serve\""
+    "start:mirror": "concurrently \"npx devmirror-cli\" \"ng serve\""
   }
 }
 ```
@@ -132,14 +121,7 @@ start().catch(console.error);
 }
 ```
 
-### Node.js Express
-```json
-{
-  "scripts": {
-    "dev:mirror": "concurrently \"npx devmirror-cli --mode node\" \"nodemon server.js\""
-  }
-}
-```
+**Note:** Configure specific ports and other options in `devmirror.config.json` rather than using CLI flags.
 
 ## Build Tool Integration
 
@@ -172,7 +154,7 @@ export default {
 ```json
 {
   "scripts": {
-    "dev:mirror": "concurrently \"npx devmirror-cli --port 1234\" \"parcel index.html\""
+    "dev:mirror": "concurrently \"npx devmirror-cli\" \"parcel index.html\""
   }
 }
 ```
@@ -215,14 +197,19 @@ services:
 
 ## Environment Variables
 
-Set these in `.env` or shell:
+These are supported by the companion script:
 
 ```bash
-export DEVMIRROR_MODE=cdp
-export DEVMIRROR_PORT=9222
-export DEVMIRROR_OUTPUT=./logs
+export DEVMIRROR_ENABLE=true
+export DEVMIRROR_MODE=auto
+export DEVMIRROR_OUTPUT=./devmirror-logs
+export DEVMIRROR_CEF_PORT=8555
+export DEVMIRROR_URL=http://localhost:3000
+export DEVMIRROR_PARALLEL=true
 export DEVMIRROR_SILENT=false
 ```
+
+**Note:** The main CLI (`devmirror-cli`) uses configuration files, not environment variables.
 
 ## Conditional Integration
 
@@ -242,9 +229,9 @@ Only run DevMirror in development:
 ```json
 {
   "scripts": {
-    "dev:local": "DEVMIRROR_CONFIG=local.config.json npm run dev:mirror",
-    "dev:staging": "DEVMIRROR_CONFIG=staging.config.json npm run dev:mirror",
-    "dev:test": "DEVMIRROR_CONFIG=test.config.json npm run dev:mirror"
+    "dev:local": "npx devmirror-cli --config=local.config.json",
+    "dev:staging": "npx devmirror-cli --config=staging.config.json",
+    "dev:test": "npx devmirror-cli --config=test.config.json"
   }
 }
 ```
@@ -261,14 +248,14 @@ curl http://localhost:9222/json
 lsof -i :9222
 ```
 
-3. **Verbose mode:**
-```bash
-DEVMIRROR_DEBUG=true npm run dev:mirror
+3. **Check VS Code Output:**
+```
+View → Output → DevMirror
 ```
 
 4. **Direct CLI test:**
 ```bash
-npx devmirror-cli --port 9222 --mode cdp
+npx devmirror-cli --config=devmirror.config.json
 ```
 
 ## Best Practices
@@ -294,8 +281,8 @@ npx devmirror-cli --port 9222 --mode cdp
 - Use background script approach
 
 ### Performance issues
-- Reduce log verbosity
-- Use filtering
+- Reduce throttle settings in config
+- Use smaller output buffer size
 - Disable in production builds
 
 ### Port conflicts

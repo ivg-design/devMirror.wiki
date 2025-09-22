@@ -63,60 +63,39 @@ monorepo/
 
 ## Configuration Strategies
 
-### 1. Root Configuration
-Single config at monorepo root:
-
-**devmirror.config.json** (root):
-```json
-{
-  "mode": "auto",
-  "outputDir": "./logs",
-  "packages": {
-    "frontend": { "port": 3000 },
-    "backend": { "port": 8080 },
-    "admin": { "port": 4000 }
-  }
-}
-```
-
-### 2. Package-Level Configuration
-Each package has its own config:
+### 1. Package-Level Configuration
+Each package has its own config (recommended):
 
 **packages/frontend/devmirror.config.json:**
 ```json
 {
   "mode": "cdp",
-  "port": 3000,
+  "url": "http://localhost:3000",
   "outputDir": "../../logs/frontend"
 }
 ```
 
+### 2. CEF Application Configuration
+For CEF-based applications in monorepo:
+
 **packages/backend/devmirror.config.json:**
 ```json
 {
-  "mode": "node",
-  "port": 9229,
+  "mode": "cef",
+  "cefPort": 8555,
   "outputDir": "../../logs/backend"
 }
 ```
 
-### 3. Shared Configuration
-Base config with overrides:
-
-**devmirror.base.json:**
-```json
-{
-  "mode": "auto",
-  "reconnect": true,
-  "timeout": 60000
-}
-```
+### 3. Auto-Detection Configuration
+Using auto-detection for varying ports:
 
 **packages/app/devmirror.config.json:**
 ```json
 {
-  "extends": "../../devmirror.base.json",
-  "port": 3000
+  "mode": "cdp",
+  "autoDetectPort": true,
+  "outputDir": "../../logs/app"
 }
 ```
 
@@ -124,28 +103,22 @@ Base config with overrides:
 
 Avoid port conflicts in monorepos:
 
-### Sequential Ports
+### Sequential URLs
+**packages/app1/devmirror.config.json:**
 ```json
 {
-  "packages": {
-    "app1": { "port": 3000, "cdpPort": 9222 },
-    "app2": { "port": 3001, "cdpPort": 9223 },
-    "app3": { "port": 3002, "cdpPort": 9224 }
-  }
+  "mode": "cdp",
+  "url": "http://localhost:3000",
+  "outputDir": "../../logs/app1"
 }
 ```
 
-### Port Ranges
+**packages/app2/devmirror.config.json:**
 ```json
 {
-  "portRange": {
-    "start": 3000,
-    "end": 3010
-  },
-  "cdpPortRange": {
-    "start": 9222,
-    "end": 9232
-  }
+  "mode": "cdp",
+  "url": "http://localhost:3001",
+  "outputDir": "../../logs/app2"
 }
 ```
 
@@ -251,8 +224,8 @@ logs/
     { "path": "packages/shared" }
   ],
   "settings": {
-    "devmirror.autoDetect": true,
-    "devmirror.showAllPackages": true
+    "devmirror.autoRefresh": true,
+    "devmirror.autoFold": true
   }
 }
 ```
@@ -275,38 +248,27 @@ nx run frontend:dev:mirror
 ```
 
 ### Exclude packages:
-```json
-{
-  "devmirror": {
-    "exclude": ["packages/test-utils", "packages/docs"]
-  }
-}
-```
+Use `.gitignore` patterns or simply don't add mirror scripts to packages you don't want to mirror.
 
 ## Cross-Package Communication
 
-### Shared ports configuration:
-**config/ports.js:**
+### Shared configuration helper:
+**config/devmirror-ports.js:**
 ```javascript
 module.exports = {
-  frontend: 3000,
-  backend: 8080,
-  admin: 4000,
-  cdp: {
-    frontend: 9222,
-    backend: 9223,
-    admin: 9224
+  frontend: {
+    url: 'http://localhost:3000',
+    outputDir: './logs/frontend'
+  },
+  backend: {
+    url: 'http://localhost:8080',
+    outputDir: './logs/backend'
+  },
+  admin: {
+    url: 'http://localhost:4000',
+    outputDir: './logs/admin'
   }
 };
-```
-
-### Environment variables:
-**.env:**
-```
-FRONTEND_PORT=3000
-BACKEND_PORT=8080
-FRONTEND_CDP_PORT=9222
-BACKEND_CDP_PORT=9223
 ```
 
 ## Best Practices
@@ -348,19 +310,22 @@ BACKEND_CDP_PORT=9223
 const fs = require('fs');
 const path = require('path');
 
-const packages = ['frontend', 'backend', 'admin'];
-const basePorts = { frontend: 3000, backend: 8080, admin: 4000 };
+const packages = [
+  { name: 'frontend', url: 'http://localhost:3000' },
+  { name: 'backend', url: 'http://localhost:8080' },
+  { name: 'admin', url: 'http://localhost:4000' }
+];
 
 packages.forEach(pkg => {
   const config = {
-    mode: 'auto',
-    port: basePorts[pkg],
-    outputDir: `../../logs/${pkg}`
+    mode: 'cdp',
+    url: pkg.url,
+    outputDir: `../../logs/${pkg.name}`
   };
 
-  const configPath = path.join('packages', pkg, 'devmirror.config.json');
+  const configPath = path.join('packages', pkg.name, 'devmirror.config.json');
   fs.writeFileSync(configPath, JSON.stringify(config, null, 2));
 
-  console.log(`Created config for ${pkg}`);
+  console.log(`Created config for ${pkg.name}`);
 });
 ```

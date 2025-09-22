@@ -37,11 +37,11 @@
 - **Cause**: Page refreshing or reconnection issues
 - **Solution**: Enable "Monitor for restart" option
 
-### Interactive CLI Issues
+### CLI Output Issues
 
 #### Menu/prompts not visible
-- **Cause**: DevMirror output interfering
-- **Solution**: Use "Companion mode" integration with "Wait for user interaction"
+- **Cause**: DevMirror output interfering with terminal
+- **Solution**: Use companion mode for non-invasive parallel operation
 
 ### Port Issues
 

@@ -106,27 +106,24 @@ puppeteer.connect({
 
 ### CEF Mode (Chrome Embedded Framework)
 ```javascript
-// Connect to CEF application
-puppeteer.connect({
-  browserURL: 'http://localhost:8555',
-  defaultViewport: null
-});
+// Connect to CEF application using direct CDP connection
+// No browser launch required - connects to existing CEF debug port
 ```
 
-- Default port: 8555
+- Default port: Configurable via config.cefPort
 - Works with: Adobe CEP, Electron with CEF
 - Use for: Desktop applications
 
-### Node Mode (Planned)
+### Node Mode (Not Supported)
 ```javascript
-// Future implementation for Node.js inspector
-// Currently not supported - use CDP mode for browser debugging
+// Node.js debugging is not currently supported
+// Use CDP mode for browser-based applications only
 ```
 
-- Default port: 9229
-- Works with: Node.js applications
-- Use for: Backend services
-- **Status: Coming in future release**
+- Default port: N/A
+- Works with: Not supported
+- Use for: Not supported
+- **Status: Not implemented**
 
 ## Puppeteer-core vs Puppeteer
 
@@ -146,29 +143,21 @@ DevMirror uses **puppeteer-core** because:
 
 ## Chrome Detection
 
-DevMirror finds Chrome in this order:
+DevMirror uses a simple Chrome detection strategy:
 
 ### Windows
-1. `CHROME_PATH` environment variable
-2. Registry keys
-3. Common installation paths:
-   - `C:\Program Files\Google\Chrome\Application\chrome.exe`
-   - `C:\Program Files (x86)\Google\Chrome\Application\chrome.exe`
-   - Edge, Brave paths
+- Default path: `C:\Program Files\Google\Chrome\Application\chrome.exe`
+- Override via: `chromePath` in config or VS Code settings
 
 ### macOS
-1. `CHROME_PATH` environment variable
-2. Common paths:
-   - `/Applications/Google Chrome.app`
-   - `/Applications/Chromium.app`
-   - `/Applications/Microsoft Edge.app`
+- Default path: `/Applications/Google Chrome.app/Contents/MacOS/Google Chrome`
+- Override via: `chromePath` in config or VS Code settings
 
 ### Linux
-1. `CHROME_PATH` environment variable
-2. Which command: `which google-chrome`
-3. Common paths:
-   - `/usr/bin/google-chrome`
-   - `/usr/bin/chromium-browser`
+- Default command: `google-chrome`
+- Override via: `chromePath` in config or VS Code settings
+
+**Note:** For custom Chrome installations, set the `chromePath` in your DevMirror configuration or VS Code settings.
 
 ## Performance Considerations
 
@@ -246,9 +235,7 @@ curl http://localhost:9222/json
 ```
 
 ### Enable Verbose Logging
-```javascript
-DEBUG=puppeteer:* npx devmirror-cli
-```
+DevMirror uses console output for logging. Check the VS Code Output panel (DevMirror channel) or terminal output for debugging information.
 
 ### Monitor WebSocket Traffic
 ```bash
