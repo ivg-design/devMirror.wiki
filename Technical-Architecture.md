@@ -117,16 +117,16 @@ puppeteer.connect({
 - Works with: Adobe CEP, Electron with CEF
 - Use for: Desktop applications
 
-### Node Mode
+### Node Mode (Planned)
 ```javascript
-// Connect to Node.js inspector
-const inspector = require('inspector');
-inspector.open(9229);
+// Future implementation for Node.js inspector
+// Currently not supported - use CDP mode for browser debugging
 ```
 
 - Default port: 9229
 - Works with: Node.js applications
 - Use for: Backend services
+- **Status: Coming in future release**
 
 ## Puppeteer-core vs Puppeteer
 

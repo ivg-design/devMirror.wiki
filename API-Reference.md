@@ -13,6 +13,7 @@ Complete configuration options for DevMirror.
   "port": "number",           // Debug port to connect to
   "host": "string",           // Host address (default: "localhost")
   "cefPort": "number",        // CEF specific port (default: 8555)
+  "autoOpenBrowser": "boolean", // Auto-open browser in CEF mode (default: false)
   "cdpPort": "number",        // CDP specific port (default: 9222)
   "nodePort": "number",       // Node.js debug port (default: 9229)
   "waitMode": "boolean",      // Wait for port/process before starting
@@ -46,13 +47,14 @@ Commands available via Command Palette (Cmd/Ctrl+Shift+P):
 
 | Command | Description |
 |---------|-------------|
+| `DevMirror: Setup Project` | Initial project setup (creates config) |
 | `DevMirror: Start Capture` | Manually start capturing |
 | `DevMirror: Stop Capture` | Stop current capture session |
 | `DevMirror: Show Logs` | Open logs directory |
 | `DevMirror: Open Settings` | Open DevMirror settings |
-| `DevMirror: Show Version` | Display installed version |
+| `DevMirror: Add Mirror Script` | Quick add mirror script (plus button) |
 | `DevMirror: Refresh Scripts` | Reload package.json scripts |
-| `DevMirror: Clear Logs` | Delete all log files |
+| `DevMirror: Undo Mirror Script` | Restore original package.json |
 
 ## Tree View Actions
 
@@ -149,20 +151,23 @@ For extension developers:
 
 ```typescript
 // Register with DevMirror
-vscode.commands.executeCommand('devmirror.register', {
-  name: 'My Tool',
-  port: 9500,
-  mode: 'cdp'
-});
+// Setup project (creates config)
+vscode.commands.executeCommand('devmirror.setup');
 
 // Start capture
-vscode.commands.executeCommand('devmirror.startCapture', {
-  script: 'dev',
-  packagePath: '/path/to/package.json'
-});
+vscode.commands.executeCommand('devmirror.start');
 
 // Stop capture
-vscode.commands.executeCommand('devmirror.stopCapture');
+vscode.commands.executeCommand('devmirror.stop');
+
+// Show logs directory
+vscode.commands.executeCommand('devmirror.showLogs');
+
+// Open settings
+vscode.commands.executeCommand('devmirror.openSettings');
+
+// Refresh package scripts tree
+vscode.commands.executeCommand('devmirror.refreshPackages');
 ```
 
 ## Configuration Examples
@@ -281,7 +286,7 @@ DevMirror automatically backs up modified files:
 
 ### Restore Command
 ```
-Command Palette → DevMirror: Restore Backup
+Click the Undo button in DevMirror Scripts panel
 ```
 
 ### Backup Format
@@ -300,11 +305,11 @@ Available in VS Code settings (Preferences → Settings → DevMirror):
 
 | Setting | Description | Default |
 |---------|-------------|---------|
+| Setting | Description | Default |
+|---------|-------------|---------|
 | `devmirror.chromePath` | Path to Chrome executable | Auto-detect |
-| `devmirror.outputDir` | Default log directory | "./devmirror-logs" |
-| `devmirror.autoFold` | Auto-fold logs when opened | true |
-| `devmirror.showAllPackages` | Show all packages in monorepo | true |
-| `devmirror.defaultMode` | Default connection mode | "auto" |
+
+Note: Other settings are managed through the devmirror.config.json file.
 
 ## Integration APIs
 
@@ -313,10 +318,10 @@ Available in VS Code settings (Preferences → Settings → DevMirror):
 ```javascript
 // In your extension
 const devmirror = vscode.extensions.getExtension('IVGDesign.devmirror');
-if (devmirror) {
-  const api = await devmirror.activate();
-  // Use DevMirror API
+if (devmirror && !devmirror.isActive) {
+  await devmirror.activate();
 }
+// DevMirror commands are now available
 ```
 
 ### Node.js Module (Future)
