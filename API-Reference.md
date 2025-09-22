@@ -187,6 +187,12 @@ DevMirror shows status in VS Code's status bar:
 
 | Version | Key Changes |
 |---------|-------------|
+| 0.4.61 | Fixed CEF reconnection context tracking |
+| 0.4.60 | CEF disconnect/reconnect logging |
+| 0.4.59 | Fixed extension activation in all windows |
+| 0.4.58 | Fixed status bar in correct window |
+| 0.4.57 | Fixed recursive folding loop |
+| 0.4.56 | Working log folding |
 | 0.4.51 | Fixed reconnect loop, added autoOpenBrowser |
 | 0.4.50 | Setup Wizard, undo functionality |
 | 0.4.49 | WebviewView implementation |

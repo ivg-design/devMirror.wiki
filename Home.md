@@ -29,9 +29,9 @@ Welcome to the DevMirror wiki! DevMirror captures 100% of browser console output
 
 ## Latest Version
 
-**v0.4.52** - Released September 22, 2025
-- Fixed wizard panel visibility control
-- Improved interactive CLI support
-- Better error handling
+**v0.4.61** - Released September 22, 2025
+- Fixed CEF reconnection context tracking
+- Added disconnect/reconnect event logging
+- Improved message capture continuity
 
 See [CHANGELOG](https://github.com/ivg-design/devMirror/blob/main/CHANGELOG.md) for full history.
