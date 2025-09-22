@@ -187,6 +187,10 @@ DevMirror shows status in VS Code's status bar:
 
 | Version | Key Changes |
 |---------|-------------|
+| 0.4.65 | Browser auto-refresh on CEF reconnection |
+| 0.4.64 | Auto-navigation to CEF DevTools |
+| 0.4.63 | Fixed autoOpenBrowser implementation |
+| 0.4.62 | autoOpenBrowser setting in configs |
 | 0.4.61 | Fixed CEF reconnection context tracking |
 | 0.4.60 | CEF disconnect/reconnect logging |
 | 0.4.59 | Fixed extension activation in all windows |

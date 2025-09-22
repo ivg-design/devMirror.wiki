@@ -29,9 +29,10 @@ Welcome to the DevMirror wiki! DevMirror captures 100% of browser console output
 
 ## Latest Version
 
-**v0.4.61** - Released September 22, 2025
+**v0.4.65** - Released September 22, 2025
+- Browser auto-refresh on CEF reconnection
+- Auto-navigation to CEF DevTools (bypasses index page)
+- Fixed autoOpenBrowser setting inclusion in configs
 - Fixed CEF reconnection context tracking
-- Added disconnect/reconnect event logging
-- Improved message capture continuity
 
 See [CHANGELOG](https://github.com/ivg-design/devMirror/blob/main/CHANGELOG.md) for full history.
