@@ -1,188 +1,100 @@
 # Common Setup Configurations
 
-Quick configuration templates for popular development setups.
+## Quick Setup (Recommended)
 
-## Adobe CEP Panel Development
+For most projects, use the **+ button** in the DevMirror Scripts panel for instant setup with defaults.
 
-For Adobe Creative Cloud extensions with interactive CLI tools:
+## Setup Wizard Options
 
-```
-Execution Mode: Wait for process/port
-Start Trigger: After user interaction
-Target Mode: CEF/Chrome Extension
-Watch Port: 8555
-Integration: Companion mode
-[x] Wait for user interaction
-[x] Monitor for restart
-```
+When using the **⚙️ Setup Wizard**, these options are available:
 
-## React Applications
+### What the Options Actually Do
 
-### Create React App
-```
-Execution Mode: Run immediately
-Start Trigger: When port opens
-Target Mode: Standard Browser (CDP)
-Watch Port: 3000
-Integration: Replace existing logger
-[x] Monitor for restart
+| Option | What It Affects |
+|--------|----------------|
+| **Target Mode** | Sets `mode` in config (cdp or cef) |
+| **Port** | Sets `cefPort` in config (CEF mode only) |
+| **Wait for User** | Creates background script for interactive CLIs |
+| Other options | Currently stored but not used in implementation |
+
+## Actual Generated Scripts
+
+DevMirror generates one of these script patterns:
+
+### Standard Script (Most Common)
+```json
+"dev:mirror": "concurrently \"npx devmirror-cli\" \"npm run dev\""
 ```
 
-### Next.js
+### Interactive CLI Script
+For scripts with interactive menus or when "After user interaction" is selected:
+```json
+"dev:mirror": "node scripts/devmirror-background.js & npm run dev"
 ```
-Execution Mode: Run immediately
-Start Trigger: When port opens
-Target Mode: Standard Browser (CDP)
-Watch Port: 3000
-Integration: Replace existing logger
-[x] Monitor for restart
-[x] Capture pre-launch output
+Plus creates `scripts/devmirror-background.js` file.
+
+## Configuration by Project Type
+
+### Adobe CEP Extensions
+```json
+{
+  "mode": "cef",
+  "cefPort": 8555,
+  "outputDir": "./devmirror-logs",
+  "autoOpenBrowser": true
+}
 ```
+Use the interactive CLI pattern if your build tool has menus.
 
-## Vue.js Applications
-
-### Vue with Vite
+### React/Vue/Angular Apps
+```json
+{
+  "mode": "cdp",
+  "outputDir": "./devmirror-logs",
+  "autoDetectPort": true
+}
 ```
-Execution Mode: Run immediately
-Start Trigger: When port opens
-Target Mode: Standard Browser (CDP)
-Watch Port: 5173
-Integration: Replace existing logger
-[x] Monitor for restart
-```
+Standard script pattern works for most cases.
 
-### Vue with Webpack
-```
-Execution Mode: Run immediately
-Start Trigger: When port opens
-Target Mode: Standard Browser (CDP)
-Watch Port: 8080
-Integration: Replace existing logger
-[x] Monitor for restart
-```
+### Interactive CLI Tools
+If your dev script shows a menu or requires user input:
+1. Use Setup Wizard
+2. Select "After user interaction" for Start Trigger
+3. This creates the background script pattern
 
-## Angular Applications
+## Port Configuration
 
-```
-Execution Mode: Wait for process/port
-Start Trigger: When port opens
-Target Mode: Standard Browser (CDP)
-Watch Port: 4200
-Integration: Replace existing logger
-[x] Monitor for restart
-[x] Capture pre-launch output
-Timeout: 90
-```
+Common development server ports:
+- **3000** - Create React App, Next.js
+- **5173** - Vite
+- **8080** - Webpack Dev Server
+- **4200** - Angular
+- **6006** - Storybook
+- **8555** - Adobe CEF (check your .debug file)
 
-## Node.js Backend
+## Important Notes
 
-### Express Server
-```
-Execution Mode: Run immediately
-Start Trigger: When process starts
-Target Mode: Node.js Application
-Watch Port: 9229
-Integration: Replace existing logger
-[x] Monitor for restart
-[x] Capture pre-launch output
-```
+1. **CDP Mode**: Opens a Chrome browser window - this is required for console capture
+2. **CEF Mode**: Connects directly to Adobe extension - no browser needed
+3. **Background Script**: Only needed for interactive CLIs that show menus
+4. **Throttling**: Automatically prevents log flooding (configurable)
 
-### NestJS
-```
-Execution Mode: Run immediately
-Start Trigger: When process starts
-Target Mode: Node.js Application
-Watch Port: 9229
-Integration: Replace existing logger
-[x] Monitor for restart
-```
+## Troubleshooting
 
-## Electron Applications
+### Script Doesn't Work
+- Ensure `concurrently` is installed: `npm install --save-dev concurrently`
+- Check that puppeteer-core is installed
+- Verify Chrome/Chromium is available
 
-```
-Execution Mode: Smart detection
-Start Trigger: When process starts
-Target Mode: Standard Browser (CDP)
-Watch Port: 9222
-Integration: Replace existing logger
-[x] Monitor for restart
-[x] Capture pre-launch output
-```
+### Interactive CLI Issues
+- Use the background script pattern
+- Ensure your package.json has correct module type
 
-## Test Runners
+### Port Issues
+- Manually specify port in config if auto-detect fails
+- Ensure no firewall blocking
+- Check port isn't already in use
 
-### Jest with Browser
-```
-Execution Mode: Smart detection
-Start Trigger: When process starts
-Target Mode: Standard Browser (CDP)
-Watch Port: 9222
-Integration: Replace existing logger
-[x] Capture pre-launch output
-Timeout: 120
-```
+---
 
-### Cypress
-```
-Execution Mode: Wait for process/port
-Start Trigger: When port opens
-Target Mode: Standard Browser (CDP)
-Watch Port: Auto-detect
-Integration: Companion mode
-[x] Monitor for restart
-```
-
-## Development Tools
-
-### Storybook
-```
-Execution Mode: Run immediately
-Start Trigger: When port opens
-Target Mode: Standard Browser (CDP)
-Watch Port: 6006
-Integration: Replace existing logger
-[x] Monitor for restart
-```
-
-### Webpack Dev Server
-```
-Execution Mode: Run immediately
-Start Trigger: When port opens
-Target Mode: Standard Browser (CDP)
-Watch Port: 8080
-Integration: Replace existing logger
-[x] Monitor for restart
-```
-
-## Interactive CLI Tools
-
-For tools with menus, prompts, or user interaction:
-
-```
-Execution Mode: Wait for process/port
-Start Trigger: After user interaction
-Target Mode: [Your app type]
-Watch Port: [Your port]
-Integration: Companion mode
-[x] Wait for user interaction
-[x] Capture pre-launch output
-```
-
-## Custom Ports
-
-You can manually enter any port number in the Watch Port field. Common alternatives:
-
-- **3001, 3002** - When 3000 is busy
-- **8000, 8001** - Python dev servers
-- **5000, 5001** - Flask default
-- **4000, 4001** - Phoenix/Elixir
-- **1234** - Parcel bundler
-- **7000-7999** - Custom services
-
-## Tips
-
-1. **Port conflicts**: If default port is busy, enter a custom port
-2. **Multiple projects**: Use different ports for each
-3. **Docker containers**: Use exposed port, not internal
-4. **WSL/Remote**: Ensure port forwarding is configured
-5. **Firewall**: Allow DevMirror to connect to your ports
+For most projects, the simple **+ button** setup is sufficient!

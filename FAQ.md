@@ -1,109 +1,106 @@
 # Frequently Asked Questions
 
-## General Questions
+## General
 
-### Q: Can I add a mirror script without using the wizard?
-**A:** Yes! Click the **plus (+) button** next to any script for instant setup with default settings. The gear icon is for advanced configuration via the wizard.
+**Q: What is DevMirror?**
+**A:** DevMirror is a VS Code extension that captures browser console output to timestamped log files using Chrome DevTools Protocol via Puppeteer-core.
 
-### Q: What's the difference between the + and gear buttons?
-**A:**
-- **Plus (+)**: Quick setup - adds `:mirror` script immediately with standard settings
-- **Gear**: Opens wizard for custom configuration (ports, modes, triggers, etc.)
+**Q: Which browsers are supported?**
+**A:** Chrome, Chromium, Edge, Brave, and other Chromium-based browsers. Firefox is not supported as it uses a different protocol.
 
-### Q: Can I use any port number?
-**A:** Yes, the Watch Port field accepts any port number. It's a text input, not a dropdown.
+**Q: Does it work with Adobe CEP extensions?**
+**A:** Yes, use CEF mode with the debug port from your `.debug` file.
 
-### Q: Do I need to install devmirror-cli separately?
-**A:** No, it's automatically downloaded when first used via npx.
+## Installation & Setup
 
-### Q: Can I use DevMirror with multiple projects?
-**A:** Yes, DevMirror detects all package.json files in monorepos and lets you configure each separately.
+**Q: Do I need to install devmirror-cli separately?**
+**A:** No, the extension automatically creates a wrapper in your project's `node_modules/.bin/` that links to the CLI bundled with the extension.
 
-## Configuration Questions
+**Q: What is puppeteer-core and why is it needed?**
+**A:** Puppeteer-core is a library that controls Chrome via DevTools Protocol. DevMirror uses it to connect to your browser and capture console output. It will be installed automatically when needed.
 
-### Q: My interactive CLI menu is broken, what should I do?
-**A:** Use the wizard and select:
-- Execution Mode: Wait for process/port
-- Start Trigger: After user interaction
-- Integration: Companion mode
+**Q: Can I use this without VS Code?**
+**A:** No, DevMirror is a VS Code extension. The CLI component requires the extension to be installed.
 
-### Q: How do I capture logs before my app starts?
-**A:** Enable "Capture pre-launch output" in Advanced Options.
+## Configuration
 
-### Q: Can I filter which logs are captured?
-**A:** Yes, add filter options to `devmirror.config.json`. See [API Reference](API-Reference).
+**Q: Where is the configuration stored?**
+**A:** In `devmirror.config.json` in your project root.
 
-### Q: How do I change the log output directory?
-**A:** Edit `outputDir` in `devmirror.config.json` or use the wizard.
+**Q: Can I filter which logs are captured?**
+**A:** Currently, basic throttling is supported to prevent log flooding. Advanced filtering is planned for future releases.
 
-## Troubleshooting Questions
+**Q: How do I change the output directory?**
+**A:** Edit `outputDir` in `devmirror.config.json`.
 
-### Q: Why isn't DevMirror capturing anything?
-**A:** Check:
-1. Port number matches your app
-2. App is actually running and outputting to console
-3. Firewall isn't blocking the connection
-4. Look in `devmirror-logs/` for files
+**Q: Can I use a different Chrome installation?**
+**A:** Yes, specify the path in `chromePath` in your config file.
 
-### Q: The wizard panel won't close, how do I fix it?
-**A:** In v0.4.50+ it auto-hides. If stuck, right-click the panel and uncheck "Setup Wizard".
+## Usage
 
-### Q: I get "Webview is disposed" error
-**A:** Fixed in v0.4.49+. Update to the latest version.
+**Q: Why does a browser window open?**
+**A:** In CDP mode, DevMirror launches Chrome with DevTools to capture console output. The browser window is necessary for the connection.
 
-### Q: My script uses ES modules and fails
-**A:** For ES modules (type: "module" in package.json), use import syntax in scripts. For CommonJS, use require.
+**Q: Can I close the browser window?**
+**A:** No, closing the browser stops the console capture. Minimize it instead.
 
-## Usage Questions
+**Q: What are the `:mirror` scripts?**
+**A:** DevMirror creates modified versions of your scripts (with `:mirror` suffix) that run DevMirror alongside your development server.
 
-### Q: Can I run multiple DevMirror instances?
-**A:** Yes, use different ports and output directories for each.
+**Q: How do I stop capturing?**
+**A:** Press Ctrl+C in the terminal or use the "DevMirror: Stop Capture" command.
 
-### Q: Does DevMirror work with Docker?
-**A:** Yes, ensure ports are exposed and use the container's external port.
+## Troubleshooting
 
-### Q: Can I use DevMirror in production?
-**A:** DevMirror is designed for development. For production, use proper logging services.
+**Q: My script uses ES modules and fails**
+**A:** The background script created for interactive CLIs uses ES module syntax. Ensure your package.json has `"type": "module"` if using ES modules.
 
-### Q: How do I undo changes made by DevMirror?
-**A:** Right-click on modified scripts (marked with dot) and select "Undo Changes".
+**Q: Logs aren't appearing**
+**A:** Check that:
+1. Chrome/Chromium is installed
+2. Your dev server is running
+3. The correct port is configured
+4. No firewall is blocking connections
 
-## Performance Questions
+**Q: Getting "port already in use" error**
+**A:** Another process is using the debug port. Either stop that process or configure a different port.
 
-### Q: DevMirror is using too much CPU
-**A:**
-- Reduce console output in your app
-- Use log level filtering
-- Close old log files
+**Q: DevMirror can't find Chrome**
+**A:** Specify the exact path to Chrome in `chromePath` in your config file.
 
-### Q: Log files are getting huge
-**A:**
-- Rotate logs periodically
-- Clean old files from `devmirror-logs/`
-- Use filtering to capture only what you need
+## Features
 
-### Q: How many logs are kept?
-**A:** All logs are kept until manually deleted. Clean up periodically.
+**Q: Can I capture Node.js console output?**
+**A:** Not yet. Node.js debugging support is planned for a future release.
 
-## Integration Questions
+**Q: Is there an API for other extensions?**
+**A:** Not currently. The extension API is planned for future development.
 
-### Q: Does DevMirror work with Webpack?
-**A:** Yes, use CDP mode with your dev server port (usually 8080).
+**Q: Can I export logs in different formats?**
+**A:** Logs are currently saved as plain text files. Other formats may be added in the future.
 
-### Q: Does DevMirror work with Vite?
-**A:** Yes, use CDP mode with port 5173 (Vite default).
+**Q: Does it work with remote development?**
+**A:** It should work if ports are properly forwarded. Ensure the debug port is accessible.
 
-### Q: Does DevMirror work with Adobe CEP?
-**A:** Yes, use CEF mode with port 8555.
+## Performance
 
-### Q: Does DevMirror work with Electron?
-**A:** Yes, use CDP mode with port 9222.
+**Q: Does DevMirror slow down my application?**
+**A:** The performance impact is minimal. DevMirror runs as a separate process and writes logs asynchronously.
 
-### Q: Does DevMirror work with Node.js apps?
-**A:** Yes, use Node.js mode with port 9229.
+**Q: How are large log volumes handled?**
+**A:** DevMirror includes throttling (configurable in config) and creates new log files at 50MB.
 
-## Need More Help?
+**Q: Can I disable certain log types?**
+**A:** Not currently, but this feature is planned.
 
-- Read the [Setup Wizard Guide](Setup-Wizard-Guide)
-- Check [Troubleshooting](Troubleshooting)
-- Report issues on [GitHub](https://github.com/ivg-design/devMirror/issues)
+## Privacy
+
+**Q: Is any data sent externally?**
+**A:** No, all logs are stored locally on your machine. DevMirror does not send any data to external servers.
+
+**Q: Are logs encrypted?**
+**A:** No, logs are stored as plain text files in your specified output directory.
+
+---
+
+For more help, visit: https://github.com/ivg-design/devMirror/issues
