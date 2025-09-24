@@ -286,4 +286,35 @@ chrome://inspect/#devices
 - [Chrome DevTools Protocol](https://chromedevtools.github.io/devtools-protocol/)
 - [Puppeteer Documentation](https://pptr.dev/)
 - [CDP Viewer](https://chromedevtools.github.io/devtools-protocol/tot/)
-- [Puppeteer-core API](https://github.com/puppeteer/puppeteer/blob/main/docs/api.md)
+- [Puppeteer-core API](https://github.com/puppeteer/puppeteer/blob/main/docs/api.md)## Dynamic Path Resolution (v0.4.75+)
+
+### The Problem
+When VS Code extensions update, their installation path changes (e.g., from `ivgdesign.devmirror-0.4.72` to `ivgdesign.devmirror-0.4.75`), breaking any hardcoded paths in package.json scripts.
+
+### The Solution: Shim Pattern
+DevMirror uses a stable shim file that remains at the same location and dynamically resolves the current extension path:
+
+```
+Workspace Root
+└── .vscode/
+    └── devmirror/
+        ├── cli.js (or cli.cjs for ESM)  # Stable shim
+        └── config.json                   # Current paths
+```
+
+### How It Works
+
+1. **On Extension Activation**: Creates/updates the shim and config
+2. **Shim Script**: Reads config.json to find current CLI path
+3. **Package.json**: Uses relative path to stable shim location
+4. **Result**: Scripts survive extension updates
+
+### ESM Support
+- Detects `"type": "module"` in package.json
+- Creates `.cjs` shim for ESM packages
+- Creates `.js` shim for CommonJS packages
+
+### Monorepo Support
+- Calculates relative paths from each package.json to workspace root
+- Works with nested package.json files
+- Maintains cross-platform compatibility

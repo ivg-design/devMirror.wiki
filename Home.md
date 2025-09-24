@@ -23,16 +23,19 @@ Welcome to the DevMirror wiki! DevMirror captures 100% of browser console output
 - **100% Console Capture** - Never miss a log, even during page refreshes
 - **Setup Wizard** - Visual configuration with smart defaults
 - **Multi-Mode Support** - Works with CEF and CDP
+- **Dynamic Path Resolution** - Scripts survive extension updates via shim pattern
+- **ESM Support** - Automatic detection and .cjs shim generation
 - **Auto-Reconnect** - Handles dev server restarts
-- **Monorepo Ready** - Detects all package.json files
+- **Monorepo Ready** - Detects all package.json files with relative paths
 - **Interactive CLI Compatible** - Works with menu-driven tools
 
 ## Latest Version
 
-**v0.4.65** - Released September 22, 2025
-- Browser auto-refresh on CEF reconnection
-- Auto-navigation to CEF DevTools (bypasses index page)
-- Fixed autoOpenBrowser setting inclusion in configs
-- Fixed CEF reconnection context tracking
+**v0.4.75** - Released September 24, 2025
+- Shim-based dynamic path resolution for extension updates
+- ESM package detection with automatic .cjs shim generation
+- Fixed Scripts Panel (+) button to use shim paths
+- Removed duplicate console message handlers
+- Extension size optimized to ~10MB unpacked
 
 See [CHANGELOG](https://github.com/ivg-design/devMirror/blob/main/CHANGELOG.md) for full history.
