@@ -2,6 +2,13 @@
 
 Welcome to the DevMirror wiki! DevMirror captures 100% of browser console output using Chrome DevTools Protocol.
 
+## Latest Version: v0.4.81 (2025-09-25)
+
+### What's New
+- **Complete Error Context**: All errors now include file name, line and column numbers
+- **Configurable Debug Logging**: Advanced CDP protocol debugging for troubleshooting
+- **Debug Output Control**: Choose between terminal output, file logging, or both
+
 ## Quick Links
 
 - [Setup Wizard Guide](Setup-Wizard-Guide) - Complete guide to the configuration wizard
@@ -31,10 +38,11 @@ Welcome to the DevMirror wiki! DevMirror captures 100% of browser console output
 
 ## Latest Version
 
-**v0.4.76** - Released September 25, 2025
-- Enhanced array/object formatting as multi-line JSON for better readability
-- Fixed double-indentation preventing folding chevrons in VS Code
-- Improved console output with proper JSON formatting for complex structures
-- Fixed GitHub Actions workflow for case-insensitive changelog files
+**v0.4.80** - Released September 25, 2025
+- Fixed package dependencies (v0.4.79 was published without node_modules)
+- Console.table() now displays as formatted ASCII tables with all columns
+- Fixed array expansion to show full nested object data instead of placeholders
+- Added "console.table() output" label with proper alignment
+- Improved CDP preview data handling for complete object reconstruction
 
 See [CHANGELOG](https://github.com/ivg-design/devMirror/blob/main/CHANGELOG.md) for full history.

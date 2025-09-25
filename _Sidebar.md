@@ -8,6 +8,7 @@
 ### Configuration
 * [[Setup Wizard Guide|Setup-Wizard-Guide]]
 * [[Common Setups|Common-Setups]]
+* [[Debug Configuration|Debug-Configuration]]
 
 ### Reference
 * [[Troubleshooting]]
@@ -26,4 +27,4 @@
 * [Changelog](https://github.com/ivg-design/devMirror/blob/main/CHANGELOG.md)
 
 ---
-*v0.4.76*
+*v0.4.81*
