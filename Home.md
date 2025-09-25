@@ -31,11 +31,10 @@ Welcome to the DevMirror wiki! DevMirror captures 100% of browser console output
 
 ## Latest Version
 
-**v0.4.75** - Released September 24, 2025
-- Shim-based dynamic path resolution for extension updates
-- ESM package detection with automatic .cjs shim generation
-- Fixed Scripts Panel (+) button to use shim paths
-- Removed duplicate console message handlers
-- Extension size optimized to ~10MB unpacked
+**v0.4.76** - Released September 25, 2025
+- Enhanced array/object formatting as multi-line JSON for better readability
+- Fixed double-indentation preventing folding chevrons in VS Code
+- Improved console output with proper JSON formatting for complex structures
+- Fixed GitHub Actions workflow for case-insensitive changelog files
 
 See [CHANGELOG](https://github.com/ivg-design/devMirror/blob/main/CHANGELOG.md) for full history.
