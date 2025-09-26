@@ -2,12 +2,14 @@
 
 Welcome to the DevMirror wiki! DevMirror captures 100% of browser console output using Chrome DevTools Protocol.
 
-## Latest Version: v0.4.81 (2025-09-25)
+## Latest Version: v0.4.82 (2024-11-26)
 
 ### What's New
-- **Complete Error Context**: All errors now include file name, line and column numbers
-- **Configurable Debug Logging**: Advanced CDP protocol debugging for troubleshooting
-- **Debug Output Control**: Choose between terminal output, file logging, or both
+- **Multiple Instance Support**: Run DevMirror in multiple projects simultaneously
+- **Per-Project Chrome Profiles**: Each project gets isolated Chrome profile (projectname-hash-port)
+- **Fixed Profile Errors**: No more "Something went wrong" dialogs when starting Chrome
+- **Complete Error Context**: All errors include file name, line and column numbers
+- **Configurable Debug Logging**: Advanced CDP protocol debugging
 
 ## Quick Links
 
